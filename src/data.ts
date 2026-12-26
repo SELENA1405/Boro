@@ -1,3 +1,5 @@
+import { asset } from './config';
+
 export type Category = 'Study' | 'Events' | 'Tools' | 'Sport';
 
 export interface Item {
@@ -31,7 +33,7 @@ export const ITEMS: Item[] = [
     price: 15,
     value: 250,
     forSale: true,
-    image: '/images/party-lights.jpg',
+    image: asset('images/party-lights.jpg'),
     lender: 'Sun',
     rating: '4.8',
     care: 'Careful use, follow instructions',
@@ -45,7 +47,7 @@ export const ITEMS: Item[] = [
     price: 10,
     value: 300,
     forSale: false,
-    image: '/images/calculator.jpg',
+    image: asset('images/calculator.jpg'),
     lender: 'Nan',
     rating: '4.7',
     care: 'Normal use',
@@ -59,7 +61,7 @@ export const ITEMS: Item[] = [
     price: 20,
     value: 400,
     forSale: false,
-    image: '/images/badminton-racket.jpg',
+    image: asset('images/badminton-racket.jpg'),
     lender: 'Beam',
     rating: '4.6',
     care: 'Normal use',
@@ -73,7 +75,7 @@ export const ITEMS: Item[] = [
     price: 10,
     value: 150,
     forSale: true,
-    image: '/images/glue-gun.jpg',
+    image: asset('images/glue-gun.jpg'),
     lender: 'Sun',
     rating: '4.8',
     care: 'Careful use, follow instructions',
@@ -87,7 +89,7 @@ export const ITEMS: Item[] = [
     price: 5,
     value: 350,
     forSale: false,
-    image: '/images/statistics-book.jpg',
+    image: asset('images/statistics-book.jpg'),
     lender: 'You',
     own: true,
   },
@@ -98,7 +100,7 @@ export const ITEMS: Item[] = [
     price: 5,
     value: 120,
     forSale: true,
-    image: '/images/umbrella.jpg',
+    image: asset('images/umbrella.jpg'),
     lender: 'You',
     own: true,
   },

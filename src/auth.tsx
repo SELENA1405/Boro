@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { api } from './api';
+import { DEMO } from './config';
 
 export interface User {
   id: number;
@@ -19,11 +20,18 @@ interface AuthValue {
 
 const AuthContext = createContext<AuthValue | null>(null);
 
+/** The account everyone browses as on the GitHub Pages demo, which has no server. */
+const DEMO_USER: User = { id: 0, name: 'Demo Student', email: 'demo@boro.example', coins: 1000 };
+const demoUnavailable = async () => {
+  throw new Error('Accounts aren’t available on this demo yet.');
+};
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(DEMO ? DEMO_USER : null);
+  const [loading, setLoading] = useState(!DEMO);
 
   useEffect(() => {
+    if (DEMO) return;
     api<{ user: User | null }>('/auth/me')
       .then((d) => setUser(d.user))
       .catch(() => setUser(null))
@@ -45,7 +53,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, loading, login, signup, logout }), [user, loading, login, signup, logout]);
+  const value = useMemo(
+    () => (DEMO ? { user, loading, login: demoUnavailable, signup: demoUnavailable, logout: demoUnavailable } : { user, loading, login, signup, logout }),
+    [user, loading, login, signup, logout],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

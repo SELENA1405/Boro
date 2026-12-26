@@ -1516,6 +1516,10 @@ textarea.input {
 .dropdown-btn:hover {
   background: var(--mint);
 }
+.dropdown-note {
+  padding: 12px;
+  font-size: 14px;
+}
 
 /* ---------- Auth pages ---------- */
 .auth-page {

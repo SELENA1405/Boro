@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { initialOf, useAuth } from '../auth';
 import { BellIcon, ChatIcon } from './Icons';
 import { Link, NavLink } from './Link';
+import { asset, DEMO } from '../config';
 
 type Panel = 'alerts' | 'chat' | 'account' | null;
 
@@ -57,7 +58,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner" ref={ref}>
         <Link to="/" aria-label="BoRo home" className="logo">
-          <img src="/images/logo.png" alt="BoRo" width={56} height={57} />
+          <img src={asset('images/logo.png')} alt="BoRo" width={56} height={57} />
         </Link>
 
         <nav aria-label="Main" className="main-nav">
@@ -135,9 +136,13 @@ export default function Header() {
             <Link to="/profile">
               <strong>Profile</strong>
             </Link>
-            <button className="dropdown-btn" onClick={onLogout}>
-              Log out
-            </button>
+            {DEMO ? (
+              <p className="dropdown-note">This is a demo. Accounts are coming soon.</p>
+            ) : (
+              <button className="dropdown-btn" onClick={onLogout}>
+                Log out
+              </button>
+            )}
           </div>
         )}
       </div>

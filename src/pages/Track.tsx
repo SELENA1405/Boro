@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { asset } from '../config';
 
 type StepState = 'done' | 'now' | 'next';
 interface Step {
@@ -24,7 +25,7 @@ export default function Track() {
       <div className="split">
         <div className="split-col">
           <section className="card track-item">
-            <img src="/images/calculator.jpg" alt="Scientific calculator" />
+            <img src={asset('images/calculator.jpg')} alt="Scientific calculator" />
             <div>
               <h2>Scientific Calculator</h2>
               <span>You are borrowing from Nan</span>

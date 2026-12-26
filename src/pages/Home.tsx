@@ -4,6 +4,7 @@ import { Link } from '../components/Link';
 import CategoryFilter from '../components/CategoryFilter';
 import ItemCard from '../components/ItemCard';
 import { useItemFilter } from '../useItemFilter';
+import { asset } from '../config';
 
 const STEPS = [
   { title: 'Find an item', text: 'See the price, the deposit and the rules in one place before you ask.' },
@@ -55,7 +56,7 @@ export default function Home() {
           </Link>
         </div>
         <div className="hero-art">
-          <img src="/images/hero.webp" alt="Two people clasping hands in a park" width={1110} height={1110} fetchPriority="high" />
+          <img src={asset('images/hero.webp')} alt="Two people clasping hands in a park" width={1110} height={1110} fetchPriority="high" />
         </div>
       </section>
 

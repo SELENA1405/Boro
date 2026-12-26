@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { Link } from '../components/Link';
 import { safeNext, useAuth } from '../auth';
 import { PageLoading } from '../components/RequireAuth';
+import { asset } from '../config';
 
 type Mode = 'login' | 'signup';
 
@@ -118,7 +119,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         </p>
       </section>
       <div className="auth-art" aria-hidden="true">
-        <img src="/images/hero.webp" alt="" width={1110} height={1110} />
+        <img src={asset('images/hero.webp')} alt="" width={1110} height={1110} />
       </div>
     </main>
   );

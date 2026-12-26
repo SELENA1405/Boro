@@ -46,7 +46,10 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-]);
+], {
+  // On GitHub Pages the site lives at /Boro/, not at the top of the domain.
+  basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/',
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

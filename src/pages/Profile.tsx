@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { api } from '../api';
 import { initialOf, useAuth } from '../auth';
 import { CloseIcon, CoinIcon, GiftIcon, StarIcon, ThumbIcon } from '../components/Icons';
+import { asset, DEMO } from '../config';
 
 interface Alert {
   id: number;
@@ -23,9 +24,9 @@ const REWARDS = [
 ];
 
 const HISTORY = [
-  { img: '/images/calculator.jpg', name: 'Scientific Calculator', status: 'Due back today' },
-  { img: '/images/badminton-racket.jpg', name: 'Badminton racket', status: 'Returned on time' },
-  { img: '/images/glue-gun.jpg', name: 'Glue gun', status: 'Returned on time' },
+  { img: asset('images/calculator.jpg'), name: 'Scientific Calculator', status: 'Due back today' },
+  { img: asset('images/badminton-racket.jpg'), name: 'Badminton racket', status: 'Returned on time' },
+  { img: asset('images/glue-gun.jpg'), name: 'Glue gun', status: 'Returned on time' },
 ];
 
 export default function Profile() {
@@ -35,6 +36,13 @@ export default function Profile() {
   const [alertError, setAlertError] = useState('');
 
   useEffect(() => {
+    if (DEMO) {
+      setAlerts([
+        { id: 1, name: 'Tripod' },
+        { id: 2, name: 'Camping tent' },
+      ]);
+      return;
+    }
     api<{ alerts: Alert[] }>('/alerts')
       .then((d) => setAlerts(d.alerts))
       .catch((e) => {
@@ -48,6 +56,12 @@ export default function Profile() {
     const name = draft.trim();
     if (!name) return;
     setAlertError('');
+    if (DEMO) {
+      // The demo has no server, so alerts live only until the page reloads.
+      setAlerts((cur) => (cur?.some((a) => a.name.toLowerCase() === name.toLowerCase()) ? cur : [...(cur ?? []), { id: Date.now(), name }]));
+      setDraft('');
+      return;
+    }
     try {
       const d = await api<{ alerts: Alert[] }>('/alerts', 'POST', { name });
       setAlerts(d.alerts);
@@ -60,6 +74,7 @@ export default function Profile() {
   const removeAlert = async (a: Alert) => {
     const before = alerts;
     setAlerts((cur) => cur?.filter((x) => x.id !== a.id) ?? null);
+    if (DEMO) return;
     try {
       await api(`/alerts/${a.id}`, 'DELETE');
     } catch (err) {

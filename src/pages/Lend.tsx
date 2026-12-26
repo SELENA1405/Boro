@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from '../components/Link';
 import { LockIcon, PlusIcon } from '../components/Icons';
+import { asset } from '../config';
 
 type Answer = 'yes' | 'no' | null;
 const FREE_SLOTS = 3;
@@ -78,14 +79,14 @@ export default function Lend() {
         </div>
         <div className="grid-lend">
           <article className="card lend-card">
-            <img src="/images/statistics-book.jpg" alt="Open book" />
+            <img src={asset('images/statistics-book.jpg')} alt="Open book" />
             <div className="lend-body">
               <h3>Statistics book</h3>
               <span className="accent-text strong">{bookStatus}</span>
             </div>
           </article>
           <article className="card lend-card">
-            <img src="/images/umbrella.jpg" alt="Rainbow umbrella" />
+            <img src={asset('images/umbrella.jpg')} alt="Rainbow umbrella" />
             <div className="lend-body">
               <h3>Umbrella</h3>
               <span className="accent-text strong">Lent out until 17:00</span>

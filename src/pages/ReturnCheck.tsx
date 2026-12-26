@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from '../components/Link';
 import { BackIcon, StarIcon } from '../components/Icons';
+import { asset } from '../config';
 
 type Condition = 'same' | 'damaged' | 'missing';
 
@@ -45,11 +46,11 @@ export default function ReturnCheck() {
       <div className="split">
         <div className="split-col wide photo-pair">
           <figure className="card photo">
-            <img src="/images/umbrella-handover.jpg" alt="Umbrella at handover" />
+            <img src={asset('images/umbrella-handover.jpg')} alt="Umbrella at handover" />
             <figcaption>At handover</figcaption>
           </figure>
           <figure className="card photo">
-            <img src="/images/umbrella-return.jpg" alt="Umbrella at return" />
+            <img src={asset('images/umbrella-return.jpg')} alt="Umbrella at return" />
             <figcaption>At return</figcaption>
           </figure>
         </div>

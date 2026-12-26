@@ -15,6 +15,18 @@ npm start        # serve the built site and API together on http://localhost:300
 
 Accounts are stored in `data/boro.db` (SQLite, git-ignored). Set `DATABASE_PATH` to put it elsewhere and `PORT` to change the port.
 
+## Live demo
+
+https://selena1405.github.io/Boro/ is a static demo on GitHub Pages. Pages can't run the login server, so the demo has no login: you browse as a demo student, and alerts you add last until the page reloads.
+
+Publish the current code to it with:
+
+```sh
+npm run deploy
+```
+
+This builds with `VITE_DEMO=true` and `BASE_PATH=/Boro/` and pushes the result to the `gh-pages` branch, which Pages serves.
+
 ## Accounts
 
 - Sign up with name, email and a password of at least 8 characters. Passwords are hashed with scrypt.
